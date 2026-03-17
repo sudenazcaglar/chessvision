@@ -99,7 +99,7 @@ export default function App() {
         <ErrorBoundary>
           <section className="workspace-grid">
             <BoardPanel
-              animationDuration={Math.max(220, Math.min(playback.delay - 40, 800))}
+              animationDuration={playback.pieceAnimationDuration}
               boardOrientation={boardOrientation}
               debugFen={playback.boardFen}
               lastMove={playback.activeMove}
@@ -115,18 +115,21 @@ export default function App() {
                 totalLines={playback.totalLines}
               />
               <Controls
+                animationSpeedValue={playback.animationSpeedValue}
                 boardOrientation={boardOrientation}
-                delay={playback.delay}
                 flipBoard={flipBoard}
                 isPlaying={playback.isPlaying}
                 nextMove={playback.nextMove}
                 nextLine={playback.nextLine}
+                pieceAnimationDuration={playback.pieceAnimationDuration}
+                playbackDelay={playback.playbackDelay}
+                playbackDelayValue={playback.playbackDelayValue}
                 previousMove={playback.previousMove}
                 previousLine={playback.previousLine}
                 restartLine={playback.restartLine}
+                setAnimationSpeedValue={playback.setAnimationSpeedValue}
                 setIsPlaying={playback.setIsPlaying}
-                setSpeedValue={playback.setSpeedValue}
-                speedValue={playback.speedValue}
+                setPlaybackDelayValue={playback.setPlaybackDelayValue}
               />
             </div>
           </section>

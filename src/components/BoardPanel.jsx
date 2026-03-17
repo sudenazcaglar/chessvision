@@ -1,7 +1,16 @@
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import { Chessboard } from 'react-chessboard';
 
 const SAFE_START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+const BOARD_STYLE = {
+  borderRadius: '28px',
+  boxShadow: '0 30px 60px rgba(13, 18, 30, 0.28)',
+  overflow: 'hidden',
+  width: '100%',
+};
+const DARK_SQUARE_STYLE = { backgroundColor: '#6f6c87' };
+const LIGHT_SQUARE_STYLE = { backgroundColor: '#f3ebd9' };
+const EMPTY_SQUARE_STYLES = {};
 
 const LAST_MOVE_HIGHLIGHT = {
   background:
@@ -10,7 +19,7 @@ const LAST_MOVE_HIGHLIGHT = {
     'inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 0 22px rgba(196, 214, 233, 0.16), 0 0 22px rgba(196, 214, 233, 0.14)',
 };
 
-export default function BoardPanel({
+function BoardPanel({
   animationDuration,
   boardOrientation,
   debugFen,
@@ -18,6 +27,16 @@ export default function BoardPanel({
   showAnimations,
 }) {
   const safeFen = debugFen || SAFE_START_FEN;
+  const squareStyles = useMemo(
+    () =>
+      lastMove
+        ? {
+            [lastMove.from]: LAST_MOVE_HIGHLIGHT,
+            [lastMove.to]: LAST_MOVE_HIGHLIGHT,
+          }
+        : EMPTY_SQUARE_STYLES,
+    [lastMove],
+  );
 
   const options = useMemo(
     () => ({
@@ -27,21 +46,12 @@ export default function BoardPanel({
       allowDragging: false,
       animationDurationInMs: animationDuration,
       showAnimations,
-      squareStyles: lastMove
-        ? {
-            [lastMove.from]: LAST_MOVE_HIGHLIGHT,
-            [lastMove.to]: LAST_MOVE_HIGHLIGHT,
-          }
-        : {},
-      boardStyle: {
-        borderRadius: '28px',
-        boxShadow: '0 30px 60px rgba(13, 18, 30, 0.28)',
-        overflow: 'hidden',
-      },
-      darkSquareStyle: { backgroundColor: '#6f6c87' },
-      lightSquareStyle: { backgroundColor: '#f3ebd9' },
+      squareStyles,
+      boardStyle: BOARD_STYLE,
+      darkSquareStyle: DARK_SQUARE_STYLE,
+      lightSquareStyle: LIGHT_SQUARE_STYLE,
     }),
-    [animationDuration, boardOrientation, lastMove, safeFen, showAnimations],
+    [animationDuration, boardOrientation, safeFen, showAnimations, squareStyles],
   );
 
   console.debug('[BoardPanel]', {
@@ -59,3 +69,5 @@ export default function BoardPanel({
     </div>
   );
 }
+
+export default memo(BoardPanel);
