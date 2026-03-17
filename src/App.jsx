@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import BoardPanel from './components/BoardPanel';
 import Controls from './components/Controls';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -8,6 +8,7 @@ import { loadLineCollection } from './lib/chessData';
 
 export default function App() {
   const [boardOrientation, setBoardOrientation] = useState('white');
+  const [lineFlashVersion, setLineFlashVersion] = useState(0);
   const [loadState, setLoadState] = useState({
     status: 'loading',
     validLines: [],
@@ -53,10 +54,27 @@ export default function App() {
   }, []);
 
   const playback = useLinePlayback(loadState.validLines);
+  const previousLineIndexRef = useRef(null);
 
   function flipBoard() {
     setBoardOrientation((current) => (current === 'white' ? 'black' : 'white'));
   }
+
+  useEffect(() => {
+    if (loadState.status !== 'ready') {
+      return;
+    }
+
+    if (previousLineIndexRef.current === null) {
+      previousLineIndexRef.current = playback.lineIndex;
+      return;
+    }
+
+    if (previousLineIndexRef.current !== playback.lineIndex) {
+      previousLineIndexRef.current = playback.lineIndex;
+      setLineFlashVersion((current) => current + 1);
+    }
+  }, [loadState.status, playback.lineIndex]);
 
   useEffect(() => {
     function isEditableTarget(target) {
@@ -148,6 +166,7 @@ export default function App() {
               animationsDisabled={playback.animationsDisabled}
               boardOrientation={boardOrientation}
               debugFen={playback.boardFen}
+              lineFlashVersion={lineFlashVersion}
               lastMove={playback.activeMove}
               showAnimations={playback.boardAnimationEnabled}
             />

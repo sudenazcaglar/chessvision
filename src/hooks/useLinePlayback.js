@@ -12,6 +12,7 @@ export function useLinePlayback(lines) {
   const [pieceAnimationDuration, setPieceAnimationDuration] = useState(420);
   const [animationsDisabled, setAnimationsDisabled] = useState(false);
   const [phase, setPhase] = useState('line_start_pause');
+  const [forcedInstantFen, setForcedInstantFen] = useState(null);
   const advanceTimeoutRef = useRef(null);
 
   const activeLine = lines[lineIndex] || null;
@@ -24,7 +25,9 @@ export function useLinePlayback(lines) {
     return activeLine.positions[moveIndex] || activeLine.positions[0] || activeLine.initialFen || START_FEN;
   }, [activeLine, moveIndex]);
   const isLineTransitioning = phase !== 'playing';
-  const boardAnimationEnabled = !animationsDisabled && !isLineTransitioning && moveIndex > 0;
+  const shouldForceInstant = forcedInstantFen === boardFen;
+  const boardAnimationEnabled =
+    !animationsDisabled && !isLineTransitioning && moveIndex > 0 && !shouldForceInstant;
   const effectiveAnimationDuration = animationsDisabled ? 0 : pieceAnimationDuration;
 
   useEffect(() => {
@@ -41,14 +44,16 @@ export function useLinePlayback(lines) {
       }
 
       if (phase === 'line_end_pause') {
-        setLineIndex((current) => {
-          if (current >= lines.length - 1) {
-            setIsPlaying(false);
-            return current;
-          }
+        if (lineIndex >= lines.length - 1) {
+          setIsPlaying(false);
+          return;
+        }
 
-          return current + 1;
-        });
+        const nextIndex = lineIndex + 1;
+        const nextLineFen = lines[nextIndex]?.positions[0] || lines[nextIndex]?.initialFen || START_FEN;
+
+        setForcedInstantFen(nextLineFen);
+        setLineIndex(nextIndex);
         setMoveIndex(0);
         setPhase('line_start_pause');
         return;
@@ -76,6 +81,16 @@ export function useLinePlayback(lines) {
       return;
     }
 
+    if (shouldForceInstant) {
+      setForcedInstantFen(null);
+    }
+  }, [activeLine, shouldForceInstant]);
+
+  useEffect(() => {
+    if (!activeLine) {
+      return;
+    }
+
     console.debug('[Playback]', {
       lineIndex,
       moveIndex,
@@ -84,6 +99,7 @@ export function useLinePlayback(lines) {
       phase,
       boardAnimationEnabled,
       animationsDisabled,
+      forcedInstantFen,
       playbackDelay,
       pieceAnimationDuration: effectiveAnimationDuration,
     });
@@ -94,11 +110,23 @@ export function useLinePlayback(lines) {
     boardAnimationEnabled,
     boardFen,
     effectiveAnimationDuration,
+    forcedInstantFen,
     lineIndex,
     moveIndex,
     phase,
     playbackDelay,
   ]);
+
+  function setInstantTarget(nextIndex, nextMoveIndex) {
+    const targetLine = lines[nextIndex];
+    const targetFen =
+      targetLine?.positions[nextMoveIndex] ||
+      targetLine?.positions[0] ||
+      targetLine?.initialFen ||
+      START_FEN;
+
+    setForcedInstantFen(targetFen);
+  }
 
   function goToLine(nextIndex) {
     if (!lines.length) {
@@ -106,6 +134,7 @@ export function useLinePlayback(lines) {
     }
 
     const boundedIndex = Math.min(Math.max(nextIndex, 0), lines.length - 1);
+    setInstantTarget(boundedIndex, 0);
     setLineIndex(boundedIndex);
     setMoveIndex(0);
     setPhase('line_start_pause');
@@ -154,8 +183,11 @@ export function useLinePlayback(lines) {
     if (lineIndex > 0) {
       const previousLineIndex = lineIndex - 1;
       const previous = lines[previousLineIndex];
+      const previousMoveIndex = previous?.moves.length || 0;
+
+      setInstantTarget(previousLineIndex, previousMoveIndex);
       setLineIndex(previousLineIndex);
-      setMoveIndex(previous?.moves.length || 0);
+      setMoveIndex(previousMoveIndex);
     }
   }
 

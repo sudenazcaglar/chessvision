@@ -129,6 +129,19 @@ code {
   transform: translateZ(0);
 }
 
+.line-flash-overlay {
+  position: absolute;
+  inset: 18px;
+  border-radius: 28px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(246, 223, 190, 0.21) 0%, rgba(231, 198, 156, 0.115) 34%, rgba(231, 198, 156, 0.05) 58%, transparent 82%),
+    linear-gradient(180deg, rgba(255, 245, 229, 0.07), rgba(217, 182, 141, 0.025));
+  mix-blend-mode: screen;
+  animation: lineFlashFade 720ms ease-out forwards;
+}
+
 .side-column {
   display: grid;
   gap: 24px;
@@ -308,6 +321,20 @@ code {
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes lineFlashFade {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.97;
+  }
+
+  100% {
+    opacity: 0;
   }
 }
 

@@ -30,6 +30,7 @@ function BoardPanel({
   animationsDisabled,
   boardOrientation,
   debugFen,
+  lineFlashVersion,
   lastMove,
   showAnimations,
 }) {
@@ -76,6 +77,7 @@ function BoardPanel({
   return (
     <div className="board-shell">
       <div className="board-glow" />
+      {lineFlashVersion > 0 ? <div className="line-flash-overlay" key={lineFlashVersion} /> : null}
       <Chessboard options={options} />
     </div>
   );
