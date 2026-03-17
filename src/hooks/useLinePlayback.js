@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 const MIN_SPEED = 220;
 const MAX_SPEED = 1800;
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+const LINE_END_DELAY = 3000;
+const LINE_START_DELAY = 3000;
 
 function sliderToDelay(value) {
   const numeric = Number(value);
@@ -15,6 +17,7 @@ export function useLinePlayback(lines) {
   const [moveIndex, setMoveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [speedValue, setSpeedValue] = useState(60);
+  const [phase, setPhase] = useState('line_start_pause');
   const advanceTimeoutRef = useRef(null);
 
   const activeLine = lines[lineIndex] || null;
@@ -27,6 +30,8 @@ export function useLinePlayback(lines) {
 
     return activeLine.positions[moveIndex] || activeLine.positions[0] || activeLine.initialFen || START_FEN;
   }, [activeLine, moveIndex]);
+  const isLineTransitioning = phase !== 'playing';
+  const boardAnimationEnabled = !isLineTransitioning && moveIndex > 0;
 
   useEffect(() => {
     window.clearTimeout(advanceTimeoutRef.current);
@@ -36,26 +41,37 @@ export function useLinePlayback(lines) {
     }
 
     advanceTimeoutRef.current = window.setTimeout(() => {
+      if (phase === 'line_start_pause') {
+        setPhase('playing');
+        return;
+      }
+
+      if (phase === 'line_end_pause') {
+        setLineIndex((current) => {
+          if (current >= lines.length - 1) {
+            setIsPlaying(false);
+            return current;
+          }
+
+          return current + 1;
+        });
+        setMoveIndex(0);
+        setPhase('line_start_pause');
+        return;
+      }
+
       if (moveIndex < activeLine.moves.length) {
         setMoveIndex((current) => current + 1);
         return;
       }
 
-      setLineIndex((current) => {
-        if (current >= lines.length - 1) {
-          setIsPlaying(false);
-          return current;
-        }
-
-        return current + 1;
-      });
-      setMoveIndex(0);
-    }, moveIndex < activeLine.moves.length ? delay : Math.max(500, delay * 0.75));
+      setPhase('line_end_pause');
+    }, phase === 'line_start_pause' ? LINE_START_DELAY : phase === 'line_end_pause' ? LINE_END_DELAY : delay);
 
     return () => {
       window.clearTimeout(advanceTimeoutRef.current);
     };
-  }, [activeLine, delay, isPlaying, lines.length, moveIndex]);
+  }, [activeLine, delay, isPlaying, lines.length, moveIndex, phase]);
 
   useEffect(() => {
     if (!activeLine) {
@@ -67,8 +83,10 @@ export function useLinePlayback(lines) {
       moveIndex,
       fen: boardFen,
       lastMove: activeMove?.san ?? null,
+      phase,
+      boardAnimationEnabled,
     });
-  }, [activeLine, activeMove, boardFen, lineIndex, moveIndex]);
+  }, [activeLine, activeMove, boardAnimationEnabled, boardFen, lineIndex, moveIndex, phase]);
 
   function goToLine(nextIndex) {
     if (!lines.length) {
@@ -78,6 +96,7 @@ export function useLinePlayback(lines) {
     const boundedIndex = Math.min(Math.max(nextIndex, 0), lines.length - 1);
     setLineIndex(boundedIndex);
     setMoveIndex(0);
+    setPhase('line_start_pause');
   }
 
   function nextLine() {
@@ -90,12 +109,15 @@ export function useLinePlayback(lines) {
 
   function restartLine() {
     setMoveIndex(0);
+    setPhase('line_start_pause');
   }
 
   function nextMove() {
     if (!activeLine) {
       return;
     }
+
+    setPhase('playing');
 
     if (moveIndex < activeLine.moves.length) {
       setMoveIndex((current) => current + 1);
@@ -109,6 +131,8 @@ export function useLinePlayback(lines) {
     if (!activeLine) {
       return;
     }
+
+    setPhase('playing');
 
     if (moveIndex > 0) {
       setMoveIndex((current) => current - 1);
@@ -126,8 +150,10 @@ export function useLinePlayback(lines) {
   return {
     activeLine,
     activeMove,
+    boardAnimationEnabled,
     boardFen,
     delay,
+    isLineTransitioning,
     isPlaying,
     lineIndex,
     moveIndex,

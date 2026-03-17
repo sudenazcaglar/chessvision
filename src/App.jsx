@@ -7,6 +7,7 @@ import { useLinePlayback } from './hooks/useLinePlayback';
 import { loadLineCollection } from './lib/chessData';
 
 export default function App() {
+  const [boardOrientation, setBoardOrientation] = useState('white');
   const [loadState, setLoadState] = useState({
     status: 'loading',
     validLines: [],
@@ -53,6 +54,10 @@ export default function App() {
 
   const playback = useLinePlayback(loadState.validLines);
 
+  function flipBoard() {
+    setBoardOrientation((current) => (current === 'white' ? 'black' : 'white'));
+  }
+
   return (
     <main className="app-shell">
       <div className="hero">
@@ -95,8 +100,10 @@ export default function App() {
           <section className="workspace-grid">
             <BoardPanel
               animationDuration={Math.max(220, Math.min(playback.delay - 40, 800))}
+              boardOrientation={boardOrientation}
               debugFen={playback.boardFen}
               lastMove={playback.activeMove}
+              showAnimations={playback.boardAnimationEnabled}
             />
             <div className="side-column">
               <InfoPanel
@@ -108,7 +115,9 @@ export default function App() {
                 totalLines={playback.totalLines}
               />
               <Controls
+                boardOrientation={boardOrientation}
                 delay={playback.delay}
+                flipBoard={flipBoard}
                 isPlaying={playback.isPlaying}
                 nextMove={playback.nextMove}
                 nextLine={playback.nextLine}

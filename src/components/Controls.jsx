@@ -11,7 +11,9 @@ function speedLabel(speedValue) {
 }
 
 export default function Controls({
+  boardOrientation,
   delay,
+  flipBoard,
   isPlaying,
   nextMove,
   nextLine,
@@ -32,6 +34,9 @@ export default function Controls({
       <div className="button-row">
         <button className="primary-button" onClick={() => setIsPlaying(!isPlaying)} type="button">
           {isPlaying ? 'Pause' : 'Play'}
+        </button>
+        <button className="secondary-button" onClick={flipBoard} type="button">
+          Flip Board ({boardOrientation === 'white' ? 'White' : 'Black'})
         </button>
         <button className="secondary-button" onClick={previousMove} type="button">
           Previous Move
