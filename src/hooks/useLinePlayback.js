@@ -1,37 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-const MIN_PLAYBACK_DELAY = 220;
-const MAX_PLAYBACK_DELAY = 1800;
-const MIN_ANIMATION_DURATION = 120;
-const MAX_ANIMATION_DURATION = 900;
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
 const LINE_END_DELAY = 3000;
 const LINE_START_DELAY = 3000;
-
-function sliderToPlaybackDelay(value) {
-  const numeric = Number(value);
-  const ratio = (numeric - 1) / 99;
-  return Math.round(MAX_PLAYBACK_DELAY - ratio * (MAX_PLAYBACK_DELAY - MIN_PLAYBACK_DELAY));
-}
-
-function sliderToAnimationDuration(value) {
-  const numeric = Number(value);
-  const ratio = (numeric - 1) / 99;
-  return Math.round(MIN_ANIMATION_DURATION + ratio * (MAX_ANIMATION_DURATION - MIN_ANIMATION_DURATION));
-}
 
 export function useLinePlayback(lines) {
   const [lineIndex, setLineIndex] = useState(0);
   const [moveIndex, setMoveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [playbackDelayValue, setPlaybackDelayValue] = useState(60);
-  const [animationSpeedValue, setAnimationSpeedValue] = useState(48);
+  const [playbackDelay, setPlaybackDelay] = useState(900);
+  const [pieceAnimationDuration, setPieceAnimationDuration] = useState(420);
   const [phase, setPhase] = useState('line_start_pause');
   const advanceTimeoutRef = useRef(null);
 
   const activeLine = lines[lineIndex] || null;
-  const playbackDelay = sliderToPlaybackDelay(playbackDelayValue);
-  const pieceAnimationDuration = sliderToAnimationDuration(animationSpeedValue);
   const activeMove = moveIndex > 0 ? activeLine?.moves[moveIndex - 1] || null : null;
   const boardFen = useMemo(() => {
     if (!activeLine) {
@@ -190,10 +172,8 @@ export function useLinePlayback(lines) {
     pieceAnimationDuration,
     playbackDelay,
     setIsPlaying,
-    setAnimationSpeedValue,
-    setPlaybackDelayValue,
-    animationSpeedValue,
-    playbackDelayValue,
+    setPieceAnimationDuration,
+    setPlaybackDelay,
     totalLines: lines.length,
   };
 }

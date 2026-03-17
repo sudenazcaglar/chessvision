@@ -1,46 +1,47 @@
 # ChessVision Line Player
 
-Modern React arayuzu ile `qgd-turn8-compressed.txt` icindeki satranc line'larini sirayla oynatir.
+A polished React-based chess line viewer that replays every line from `qgd-turn8-compressed.txt` on an interactive board.
 
-## Kurulum
+## Overview
 
-1. Python sanal ortamini hazirlayin:
+This project loads a plain-text opening file where each line represents a separate chess variation, validates the SAN move sequence with `chess.js`, and replays the lines one by one with playback controls and board telemetry.
+
+## Features
+
+- Sequential replay of all valid lines in `qgd-turn8-compressed.txt`
+- Automatic skipping of empty or invalid lines
+- Adjustable playback delay and independent piece animation duration
+- Play, pause, next/previous move, next/previous line, restart, and board flip controls
+- Line start and line end pauses for easier visual scanning
+- Subtle last-move highlighting on source and destination squares
+- Keyboard navigation while paused
+
+## Tech Stack
+
+- React
+- Vite
+- `chess.js`
+- `react-chessboard`
+
+## Getting Started
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-2. Node paketlerini kurun:
-
-```bash
 npm install
-```
-
-3. Gelistirme sunucusunu baslatin:
-
-```bash
 npm run dev
 ```
 
-4. Tarayicida verilen yerel adresi acin. Varsayilan Vite portu `http://localhost:3000` olur.
+Open the local Vite URL shown in the terminal, typically `http://localhost:5173`.
 
-## Build
+## Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Ozellikler
-
-- `qgd-turn8-compressed.txt` dosyasini yukler ve her satiri ayri bir line olarak parse eder.
-- SAN hamlelerini `chess.js` ile dogrular.
-- Bos veya hatali satirlari atlayip uygulamayi ayakta tutar.
-- Otomatik line gecisi, hiz slider'i ve playback kontrolleri sunar.
-- Aktif line, toplam line, aktif hamle ve move list bilgisini ekranda gosterir.
-
-## Dosya Yapisi
+## Project Structure
 
 ```text
 .
@@ -48,13 +49,8 @@ npm run preview
 |   `-- qgd-turn8-compressed.txt
 |-- src/
 |   |-- components/
-|   |   |-- BoardPanel.jsx
-|   |   |-- Controls.jsx
-|   |   `-- InfoPanel.jsx
 |   |-- hooks/
-|   |   `-- useLinePlayback.js
 |   |-- lib/
-|   |   `-- chessData.js
 |   |-- App.jsx
 |   |-- main.jsx
 |   `-- styles.css
@@ -62,3 +58,8 @@ npm run preview
 |-- package.json
 `-- vite.config.js
 ```
+
+## Notes
+
+- The source data file is read from `public/qgd-turn8-compressed.txt`.
+- Move parsing is resilient by design: invalid lines are reported internally and skipped without crashing the UI.

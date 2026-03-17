@@ -18,6 +18,12 @@ const LAST_MOVE_HIGHLIGHT = {
   boxShadow:
     'inset 0 0 0 1px rgba(255, 255, 255, 0.18), inset 0 0 22px rgba(196, 214, 233, 0.16), 0 0 22px rgba(196, 214, 233, 0.14)',
 };
+const CAPTURE_TARGET_HIGHLIGHT = {
+  background:
+    'radial-gradient(circle at center, rgba(230, 196, 178, 0.42) 0%, rgba(214, 184, 167, 0.28) 44%, rgba(196, 214, 233, 0.14) 100%)',
+  boxShadow:
+    'inset 0 0 0 1px rgba(255, 245, 236, 0.26), inset 0 0 28px rgba(231, 193, 173, 0.24), 0 0 26px rgba(214, 184, 167, 0.16)',
+};
 
 function BoardPanel({
   animationDuration,
@@ -28,13 +34,16 @@ function BoardPanel({
 }) {
   const safeFen = debugFen || SAFE_START_FEN;
   const squareStyles = useMemo(
-    () =>
-      lastMove
-        ? {
-            [lastMove.from]: LAST_MOVE_HIGHLIGHT,
-            [lastMove.to]: LAST_MOVE_HIGHLIGHT,
-          }
-        : EMPTY_SQUARE_STYLES,
+    () => {
+      if (!lastMove) {
+        return EMPTY_SQUARE_STYLES;
+      }
+
+      return {
+        [lastMove.from]: LAST_MOVE_HIGHLIGHT,
+        [lastMove.to]: lastMove.isCapture ? CAPTURE_TARGET_HIGHLIGHT : LAST_MOVE_HIGHLIGHT,
+      };
+    },
     [lastMove],
   );
 

@@ -1,21 +1,21 @@
-function playbackLabel(value) {
-  if (value < 35) {
-    return 'Slow';
+function playbackLabel(delay) {
+  if (delay < 400) {
+    return 'Fast';
   }
 
-  if (value < 70) {
+  if (delay < 1200) {
     return 'Normal';
   }
 
-  return 'Fast';
+  return 'Deliberate';
 }
 
-function animationLabel(value) {
-  if (value < 35) {
+function animationLabel(duration) {
+  if (duration < 220) {
     return 'Snappy';
   }
 
-  if (value < 70) {
+  if (duration < 650) {
     return 'Balanced';
   }
 
@@ -23,7 +23,6 @@ function animationLabel(value) {
 }
 
 export default function Controls({
-  animationSpeedValue,
   boardOrientation,
   flipBoard,
   isPlaying,
@@ -31,13 +30,12 @@ export default function Controls({
   nextLine,
   pieceAnimationDuration,
   playbackDelay,
-  playbackDelayValue,
   previousMove,
   previousLine,
   restartLine,
-  setAnimationSpeedValue,
   setIsPlaying,
-  setPlaybackDelayValue,
+  setPieceAnimationDuration,
+  setPlaybackDelay,
 }) {
   return (
     <section className="panel control-panel">
@@ -73,42 +71,44 @@ export default function Controls({
       <div className="speed-box">
         <div className="speed-header">
           <span>Playback Delay</span>
-          <strong>{playbackLabel(playbackDelayValue)}</strong>
+          <strong>{playbackLabel(playbackDelay)}</strong>
         </div>
         <input
           aria-label="Playback delay"
           className="speed-slider"
-          max="100"
-          min="1"
-          onChange={(event) => setPlaybackDelayValue(event.target.value)}
+          max="3200"
+          min="80"
+          onChange={(event) => setPlaybackDelay(Number(event.target.value))}
+          step="40"
           type="range"
-          value={playbackDelayValue}
+          value={playbackDelay}
         />
         <div className="speed-meta">
-          <span>Slow</span>
+          <span>80 ms</span>
           <span>{playbackDelay} ms between moves</span>
-          <span>Fast</span>
+          <span>3200 ms</span>
         </div>
       </div>
 
       <div className="speed-box">
         <div className="speed-header">
           <span>Piece Animation</span>
-          <strong>{animationLabel(animationSpeedValue)}</strong>
+          <strong>{animationLabel(pieceAnimationDuration)}</strong>
         </div>
         <input
           aria-label="Piece animation duration"
           className="speed-slider"
-          max="100"
-          min="1"
-          onChange={(event) => setAnimationSpeedValue(event.target.value)}
+          max="1400"
+          min="80"
+          onChange={(event) => setPieceAnimationDuration(Number(event.target.value))}
+          step="20"
           type="range"
-          value={animationSpeedValue}
+          value={pieceAnimationDuration}
         />
         <div className="speed-meta">
-          <span>Short</span>
+          <span>80 ms</span>
           <span>{pieceAnimationDuration} ms motion</span>
-          <span>Long</span>
+          <span>1400 ms</span>
         </div>
       </div>
     </section>

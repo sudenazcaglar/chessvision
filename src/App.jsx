@@ -58,6 +58,51 @@ export default function App() {
     setBoardOrientation((current) => (current === 'white' ? 'black' : 'white'));
   }
 
+  useEffect(() => {
+    function isEditableTarget(target) {
+      if (!(target instanceof HTMLElement)) {
+        return false;
+      }
+
+      const tagName = target.tagName.toLowerCase();
+      return (
+        target.isContentEditable ||
+        tagName === 'input' ||
+        tagName === 'textarea' ||
+        tagName === 'select'
+      );
+    }
+
+    function handleKeyDown(event) {
+      if (playback.isPlaying || event.repeat || isEditableTarget(event.target)) {
+        return;
+      }
+
+      if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        playback.nextMove();
+        return;
+      }
+
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        playback.previousMove();
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        playback.nextLine();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [playback]);
+
   return (
     <main className="app-shell">
       <div className="hero">
@@ -115,7 +160,6 @@ export default function App() {
                 totalLines={playback.totalLines}
               />
               <Controls
-                animationSpeedValue={playback.animationSpeedValue}
                 boardOrientation={boardOrientation}
                 flipBoard={flipBoard}
                 isPlaying={playback.isPlaying}
@@ -123,13 +167,12 @@ export default function App() {
                 nextLine={playback.nextLine}
                 pieceAnimationDuration={playback.pieceAnimationDuration}
                 playbackDelay={playback.playbackDelay}
-                playbackDelayValue={playback.playbackDelayValue}
                 previousMove={playback.previousMove}
                 previousLine={playback.previousLine}
                 restartLine={playback.restartLine}
-                setAnimationSpeedValue={playback.setAnimationSpeedValue}
+                setPieceAnimationDuration={playback.setPieceAnimationDuration}
                 setIsPlaying={playback.setIsPlaying}
-                setPlaybackDelayValue={playback.setPlaybackDelayValue}
+                setPlaybackDelay={playback.setPlaybackDelay}
               />
             </div>
           </section>

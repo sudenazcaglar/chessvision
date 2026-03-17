@@ -68,6 +68,9 @@ function parseSingleLine(rawLine, index) {
       }
 
       moves.push({
+        captured: move.captured || null,
+        flags: move.flags,
+        isCapture: Boolean(move.captured),
         san: move.san,
         from: move.from,
         to: move.to,
