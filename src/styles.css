@@ -167,6 +167,26 @@ code {
   font-size: 1.9rem;
 }
 
+.line-input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f7f3eb;
+  font-size: 1.35rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.line-input:focus {
+  border-color: rgba(243, 179, 110, 0.45);
+  box-shadow: 0 0 0 4px rgba(243, 179, 110, 0.12);
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .pgn-box,
 .speed-box {
   padding: 18px;

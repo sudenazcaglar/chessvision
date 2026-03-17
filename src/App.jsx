@@ -157,6 +157,7 @@ export default function App() {
                 invalidCount={loadState.invalidLines.length}
                 lineIndex={playback.lineIndex}
                 moveIndex={playback.moveIndex}
+                onJumpToLine={playback.goToLine}
                 rawTotalLines={loadState.totalLines}
                 totalLines={playback.totalLines}
               />

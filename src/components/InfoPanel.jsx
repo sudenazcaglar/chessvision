@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 function renderMoves(line, moveIndex) {
   if (!line) {
     return <p className="empty-text">No playable line could be loaded.</p>;
@@ -27,9 +29,34 @@ export default function InfoPanel({
   invalidCount,
   lineIndex,
   moveIndex,
+  onJumpToLine,
   rawTotalLines,
   totalLines,
 }) {
+  const [lineInputValue, setLineInputValue] = useState(totalLines ? String(lineIndex + 1) : '0');
+
+  useEffect(() => {
+    setLineInputValue(totalLines ? String(lineIndex + 1) : '0');
+  }, [lineIndex, totalLines]);
+
+  function applyLineInput() {
+    if (!totalLines) {
+      setLineInputValue('0');
+      return;
+    }
+
+    const parsed = Number.parseInt(lineInputValue, 10);
+
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setLineInputValue(String(lineIndex + 1));
+      return;
+    }
+
+    const clamped = Math.min(parsed, totalLines);
+    setLineInputValue(String(clamped));
+    onJumpToLine(clamped - 1);
+  }
+
   return (
     <section className="panel info-panel">
       <div className="panel-heading">
@@ -40,7 +67,20 @@ export default function InfoPanel({
       <div className="stats-grid">
         <div className="stat-card">
           <span className="stat-label">Active Line</span>
-          <strong>{totalLines ? lineIndex + 1 : 0}</strong>
+          <input
+            className="line-input"
+            inputMode="numeric"
+            onBlur={applyLineInput}
+            onChange={(event) => setLineInputValue(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                applyLineInput();
+              }
+            }}
+            type="text"
+            value={lineInputValue}
+          />
         </div>
         <div className="stat-card">
           <span className="stat-label">Total Lines</span>

@@ -174,6 +174,7 @@ export function useLinePlayback(lines) {
     nextLine,
     previousMove,
     previousLine,
+    goToLine,
     restartLine,
     pieceAnimationDuration,
     playbackDelay,
