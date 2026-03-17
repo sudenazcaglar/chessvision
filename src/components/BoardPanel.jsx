@@ -27,6 +27,7 @@ const CAPTURE_TARGET_HIGHLIGHT = {
 
 function BoardPanel({
   animationDuration,
+  animationsDisabled,
   boardOrientation,
   debugFen,
   lastMove,
@@ -54,21 +55,22 @@ function BoardPanel({
       boardOrientation,
       allowDragging: false,
       animationDurationInMs: animationDuration,
-      showAnimations,
+      showAnimations: !animationsDisabled && showAnimations,
       squareStyles,
       boardStyle: BOARD_STYLE,
       darkSquareStyle: DARK_SQUARE_STYLE,
       lightSquareStyle: LIGHT_SQUARE_STYLE,
     }),
-    [animationDuration, boardOrientation, safeFen, showAnimations, squareStyles],
+    [animationDuration, animationsDisabled, boardOrientation, safeFen, showAnimations, squareStyles],
   );
 
   console.debug('[BoardPanel]', {
     fen: safeFen,
     lastMove: lastMove?.san ?? null,
     highlightedSquares: lastMove ? [lastMove.from, lastMove.to] : [],
+    animationsDisabled,
     boardOrientation,
-    showAnimations,
+    showAnimations: !animationsDisabled && showAnimations,
   });
 
   return (

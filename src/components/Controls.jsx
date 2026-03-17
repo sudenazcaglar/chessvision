@@ -23,6 +23,7 @@ function animationLabel(duration) {
 }
 
 export default function Controls({
+  animationsDisabled,
   boardOrientation,
   flipBoard,
   isPlaying,
@@ -33,6 +34,7 @@ export default function Controls({
   previousMove,
   previousLine,
   restartLine,
+  setAnimationsDisabled,
   setIsPlaying,
   setPieceAnimationDuration,
   setPlaybackDelay,
@@ -50,6 +52,9 @@ export default function Controls({
         </button>
         <button className="secondary-button" onClick={flipBoard} type="button">
           Flip Board ({boardOrientation === 'white' ? 'White' : 'Black'})
+        </button>
+        <button className="secondary-button" onClick={() => setAnimationsDisabled((current) => !current)} type="button">
+          {animationsDisabled ? 'Enable Animations' : 'Disable Animations'}
         </button>
         <button className="secondary-button" onClick={previousMove} type="button">
           Previous Move
@@ -107,7 +112,7 @@ export default function Controls({
         />
         <div className="speed-meta">
           <span>80 ms</span>
-          <span>{pieceAnimationDuration} ms motion</span>
+          <span>{animationsDisabled ? 'Disabled' : `${pieceAnimationDuration} ms motion`}</span>
           <span>1400 ms</span>
         </div>
       </div>

@@ -10,6 +10,7 @@ export function useLinePlayback(lines) {
   const [isPlaying, setIsPlaying] = useState(true);
   const [playbackDelay, setPlaybackDelay] = useState(900);
   const [pieceAnimationDuration, setPieceAnimationDuration] = useState(420);
+  const [animationsDisabled, setAnimationsDisabled] = useState(false);
   const [phase, setPhase] = useState('line_start_pause');
   const advanceTimeoutRef = useRef(null);
 
@@ -23,7 +24,8 @@ export function useLinePlayback(lines) {
     return activeLine.positions[moveIndex] || activeLine.positions[0] || activeLine.initialFen || START_FEN;
   }, [activeLine, moveIndex]);
   const isLineTransitioning = phase !== 'playing';
-  const boardAnimationEnabled = !isLineTransitioning && moveIndex > 0;
+  const boardAnimationEnabled = !animationsDisabled && !isLineTransitioning && moveIndex > 0;
+  const effectiveAnimationDuration = animationsDisabled ? 0 : pieceAnimationDuration;
 
   useEffect(() => {
     window.clearTimeout(advanceTimeoutRef.current);
@@ -81,18 +83,20 @@ export function useLinePlayback(lines) {
       lastMove: activeMove?.san ?? null,
       phase,
       boardAnimationEnabled,
+      animationsDisabled,
       playbackDelay,
-      pieceAnimationDuration,
+      pieceAnimationDuration: effectiveAnimationDuration,
     });
   }, [
     activeLine,
     activeMove,
+    animationsDisabled,
     boardAnimationEnabled,
     boardFen,
+    effectiveAnimationDuration,
     lineIndex,
     moveIndex,
     phase,
-    pieceAnimationDuration,
     playbackDelay,
   ]);
 
@@ -160,6 +164,8 @@ export function useLinePlayback(lines) {
     activeMove,
     boardAnimationEnabled,
     boardFen,
+    animationsDisabled,
+    effectiveAnimationDuration,
     isLineTransitioning,
     isPlaying,
     lineIndex,
@@ -171,6 +177,7 @@ export function useLinePlayback(lines) {
     restartLine,
     pieceAnimationDuration,
     playbackDelay,
+    setAnimationsDisabled,
     setIsPlaying,
     setPieceAnimationDuration,
     setPlaybackDelay,

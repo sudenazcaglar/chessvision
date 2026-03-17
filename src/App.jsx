@@ -144,7 +144,8 @@ export default function App() {
         <ErrorBoundary>
           <section className="workspace-grid">
             <BoardPanel
-              animationDuration={playback.pieceAnimationDuration}
+              animationDuration={playback.effectiveAnimationDuration}
+              animationsDisabled={playback.animationsDisabled}
               boardOrientation={boardOrientation}
               debugFen={playback.boardFen}
               lastMove={playback.activeMove}
@@ -160,6 +161,7 @@ export default function App() {
                 totalLines={playback.totalLines}
               />
               <Controls
+                animationsDisabled={playback.animationsDisabled}
                 boardOrientation={boardOrientation}
                 flipBoard={flipBoard}
                 isPlaying={playback.isPlaying}
@@ -170,6 +172,7 @@ export default function App() {
                 previousMove={playback.previousMove}
                 previousLine={playback.previousLine}
                 restartLine={playback.restartLine}
+                setAnimationsDisabled={playback.setAnimationsDisabled}
                 setPieceAnimationDuration={playback.setPieceAnimationDuration}
                 setIsPlaying={playback.setIsPlaying}
                 setPlaybackDelay={playback.setPlaybackDelay}
