@@ -173,7 +173,6 @@ export default function App() {
             <div className="side-column">
               <InfoPanel
                 activeLine={playback.activeLine}
-                invalidCount={loadState.invalidLines.length}
                 lineIndex={playback.lineIndex}
                 moveIndex={playback.moveIndex}
                 onJumpToLine={playback.goToLine}
@@ -182,7 +181,6 @@ export default function App() {
               />
               <Controls
                 animationsDisabled={playback.animationsDisabled}
-                boardOrientation={boardOrientation}
                 flipBoard={flipBoard}
                 isPlaying={playback.isPlaying}
                 nextMove={playback.nextMove}

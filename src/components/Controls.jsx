@@ -24,7 +24,6 @@ function animationLabel(duration) {
 
 export default function Controls({
   animationsDisabled,
-  boardOrientation,
   flipBoard,
   isPlaying,
   nextMove,
@@ -47,11 +46,15 @@ export default function Controls({
       </div>
 
       <div className="button-row">
-        <button className="primary-button" onClick={() => setIsPlaying(!isPlaying)} type="button">
+        <button
+          className={isPlaying ? 'primary-button' : 'secondary-button'}
+          onClick={() => setIsPlaying(!isPlaying)}
+          type="button"
+        >
           {isPlaying ? 'Pause' : 'Play'}
         </button>
         <button className="secondary-button" onClick={flipBoard} type="button">
-          Flip Board ({boardOrientation === 'white' ? 'White' : 'Black'})
+          Flip Board
         </button>
         <button className="secondary-button" onClick={() => setAnimationsDisabled((current) => !current)} type="button">
           {animationsDisabled ? 'Enable Animations' : 'Disable Animations'}

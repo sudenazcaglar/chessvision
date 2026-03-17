@@ -225,24 +225,31 @@ code {
   overflow: auto;
 }
 
-.move-chip {
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(247, 243, 235, 0.72);
-  border: 1px solid transparent;
-  transition: all 180ms ease;
+.text-stream {
+  display: block;
+  color: rgba(247, 243, 235, 0.8);
+  font-size: 1rem;
+  line-height: 1.9;
+  word-spacing: 0.14em;
 }
 
-.move-chip.played {
-  color: #ffffff;
+.move-text {
+  display: inline;
+  margin-right: 0.52em;
+  color: rgba(247, 243, 235, 0.7);
+  transition: color 160ms ease, background-color 160ms ease;
 }
 
-.move-chip.active {
-  background: linear-gradient(135deg, #f3b36e, #f08b57);
-  color: #101421;
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+.move-text.played {
+  color: rgba(247, 243, 235, 0.94);
+}
+
+.move-text.active {
+  color: #fff7ea;
+  background: linear-gradient(180deg, rgba(243, 179, 110, 0.24), rgba(243, 179, 110, 0.12));
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 rgba(243, 179, 110, 0.24);
+  padding: 1px 3px;
 }
 
 .button-row {

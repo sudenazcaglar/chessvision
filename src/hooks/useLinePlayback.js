@@ -7,10 +7,10 @@ const LINE_START_DELAY = 3000;
 export function useLinePlayback(lines) {
   const [lineIndex, setLineIndex] = useState(0);
   const [moveIndex, setMoveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [playbackDelay, setPlaybackDelay] = useState(900);
   const [pieceAnimationDuration, setPieceAnimationDuration] = useState(420);
-  const [animationsDisabled, setAnimationsDisabled] = useState(false);
+  const [animationsDisabled, setAnimationsDisabled] = useState(true);
   const [phase, setPhase] = useState('line_start_pause');
   const [forcedInstantFen, setForcedInstantFen] = useState(null);
   const advanceTimeoutRef = useRef(null);

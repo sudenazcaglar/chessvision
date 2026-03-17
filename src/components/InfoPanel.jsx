@@ -6,16 +6,19 @@ function renderMoves(line, moveIndex) {
   }
 
   return (
-    <div className="move-stream">
+    <div className="move-stream text-stream">
       {line.moves.map((move, index) => {
         const isActive = index === Math.max(moveIndex - 1, 0) && moveIndex > 0;
         const isPlayed = index < moveIndex;
+        const moveNumber = Math.floor(index / 2) + 1;
+        const prefix = index % 2 === 0 ? `${moveNumber}. ` : '';
 
         return (
           <span
-            className={`move-chip${isActive ? ' active' : ''}${isPlayed ? ' played' : ''}`}
+            className={`move-text${isActive ? ' active' : ''}${isPlayed ? ' played' : ''}`}
             key={`${move.san}-${index}`}
           >
+            {prefix}
             {move.san}
           </span>
         );
@@ -26,7 +29,6 @@ function renderMoves(line, moveIndex) {
 
 export default function InfoPanel({
   activeLine,
-  invalidCount,
   lineIndex,
   moveIndex,
   onJumpToLine,
@@ -93,10 +95,6 @@ export default function InfoPanel({
         <div className="stat-card">
           <span className="stat-label">Active Move</span>
           <strong>{moveIndex}</strong>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Skipped Lines</span>
-          <strong>{invalidCount}</strong>
         </div>
       </div>
 
