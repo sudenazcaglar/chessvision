@@ -72,7 +72,6 @@ code {
   line-height: 1.65;
 }
 
-.hero-badge,
 .panel,
 .loading-card {
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -81,25 +80,10 @@ code {
   box-shadow: 0 24px 60px rgba(8, 10, 18, 0.32);
 }
 
-.hero-badge {
-  min-width: 160px;
-  padding: 20px 22px;
-  border-radius: 24px;
-  text-align: right;
-}
-
-.hero-badge span,
-.hero-badge small,
 .stat-label,
 .speed-meta,
 .pgn-header {
   color: rgba(247, 243, 235, 0.68);
-}
-
-.hero-badge strong {
-  display: block;
-  margin: 8px 0 4px;
-  font-size: 3rem;
 }
 
 .workspace-grid {
@@ -153,6 +137,10 @@ code {
 }
 
 .panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 18px;
 }
 
@@ -198,6 +186,44 @@ code {
   border-color: rgba(243, 179, 110, 0.45);
   box-shadow: 0 0 0 4px rgba(243, 179, 110, 0.12);
   background: rgba(255, 255, 255, 0.08);
+}
+
+.panel-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f7f3eb;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.panel-toggle:hover,
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(8, 10, 18, 0.18);
+}
+
+.panel-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.panel-content {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 220ms ease, opacity 180ms ease;
+}
+
+.panel-content.collapsed {
+  grid-template-rows: 0fr;
+  opacity: 0.2;
+}
+
+.panel-content-inner {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .pgn-box,
@@ -268,22 +294,36 @@ code {
   transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
 }
 
-.primary-button:hover,
-.secondary-button:hover {
-  transform: translateY(-1px);
-}
-
 .primary-button {
   background: linear-gradient(135deg, #f3b36e, #f08b57);
   color: #101421;
   font-weight: 700;
   box-shadow: 0 16px 32px rgba(240, 139, 87, 0.22);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease,
+    background-position 180ms ease;
 }
 
 .secondary-button {
   background: rgba(255, 255, 255, 0.07);
   color: #f7f3eb;
   border: 1px solid rgba(255, 255, 255, 0.06);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.primary-button:hover {
+  filter: brightness(1.03);
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .speed-slider {

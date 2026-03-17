@@ -25,6 +25,7 @@ function animationLabel(duration) {
 export default function Controls({
   animationsDisabled,
   flipBoard,
+  isCollapsed,
   isPlaying,
   nextMove,
   nextLine,
@@ -37,15 +38,23 @@ export default function Controls({
   setIsPlaying,
   setPieceAnimationDuration,
   setPlaybackDelay,
+  onToggleCollapse,
 }) {
   return (
     <section className="panel control-panel">
       <div className="panel-heading">
-        <p className="eyebrow">Playback</p>
-        <h2>Auto line player</h2>
+        <div>
+          <p className="eyebrow">Playback</p>
+          <h2>Auto line player</h2>
+        </div>
+        <button className="panel-toggle" onClick={onToggleCollapse} type="button">
+          {isCollapsed ? 'Expand' : 'Collapse'}
+        </button>
       </div>
 
-      <div className="button-row">
+      <div className={`panel-content${isCollapsed ? ' collapsed' : ''}`}>
+        <div className="panel-content-inner">
+          <div className="button-row">
         <button
           className={isPlaying ? 'primary-button' : 'secondary-button'}
           onClick={() => setIsPlaying(!isPlaying)}
@@ -74,9 +83,9 @@ export default function Controls({
         <button className="secondary-button" onClick={restartLine} type="button">
           Restart
         </button>
-      </div>
+          </div>
 
-      <div className="speed-box">
+          <div className="speed-box">
         <div className="speed-header">
           <span>Playback Delay</span>
           <strong>{playbackLabel(playbackDelay)}</strong>
@@ -96,9 +105,9 @@ export default function Controls({
           <span>{playbackDelay} ms between moves</span>
           <span>3200 ms</span>
         </div>
-      </div>
+          </div>
 
-      <div className="speed-box">
+          <div className="speed-box">
         <div className="speed-header">
           <span>Piece Animation</span>
           <strong>{animationLabel(pieceAnimationDuration)}</strong>
@@ -117,6 +126,8 @@ export default function Controls({
           <span>80 ms</span>
           <span>{animationsDisabled ? 'Disabled' : `${pieceAnimationDuration} ms motion`}</span>
           <span>1400 ms</span>
+        </div>
+          </div>
         </div>
       </div>
     </section>

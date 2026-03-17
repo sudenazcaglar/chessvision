@@ -29,11 +29,12 @@ function renderMoves(line, moveIndex) {
 
 export default function InfoPanel({
   activeLine,
+  isCollapsed,
   lineIndex,
   moveIndex,
   onJumpToLine,
-  rawTotalLines,
   totalLines,
+  onToggleCollapse,
 }) {
   const [lineInputValue, setLineInputValue] = useState(totalLines ? String(lineIndex + 1) : '0');
 
@@ -62,11 +63,18 @@ export default function InfoPanel({
   return (
     <section className="panel info-panel">
       <div className="panel-heading">
-        <p className="eyebrow">Overview</p>
-        <h2>Line telemetry</h2>
+        <div>
+          <p className="eyebrow">Overview</p>
+          <h2>Line telemetry</h2>
+        </div>
+        <button className="panel-toggle" onClick={onToggleCollapse} type="button">
+          {isCollapsed ? 'Expand' : 'Collapse'}
+        </button>
       </div>
 
-      <div className="stats-grid">
+      <div className={`panel-content${isCollapsed ? ' collapsed' : ''}`}>
+        <div className="panel-content-inner">
+          <div className="stats-grid">
         <div className="stat-card">
           <span className="stat-label">Active Line</span>
           <input
@@ -85,25 +93,19 @@ export default function InfoPanel({
           />
         </div>
         <div className="stat-card">
-          <span className="stat-label">Total Lines</span>
-          <strong>{rawTotalLines}</strong>
-        </div>
-        <div className="stat-card">
           <span className="stat-label">Playable Lines</span>
           <strong>{totalLines}</strong>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">Active Move</span>
-          <strong>{moveIndex}</strong>
-        </div>
-      </div>
+          </div>
 
-      <div className="pgn-box">
+          <div className="pgn-box">
         <div className="pgn-header">
           <span>Current PGN / Move List</span>
           {activeLine?.initialFen && activeLine.initialFen !== 'start' ? <code>Custom FEN</code> : null}
         </div>
         {renderMoves(activeLine, moveIndex)}
+          </div>
+        </div>
       </div>
     </section>
   );

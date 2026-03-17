@@ -7,8 +7,11 @@ import { useLinePlayback } from './hooks/useLinePlayback';
 import { loadLineCollection } from './lib/chessData';
 
 export default function App() {
+  const dataFileName = 'qgd-turn8-compressed.txt';
   const [boardOrientation, setBoardOrientation] = useState('white');
   const [lineFlashVersion, setLineFlashVersion] = useState(0);
+  const [isPlaybackCollapsed, setIsPlaybackCollapsed] = useState(false);
+  const [isOverviewCollapsed, setIsOverviewCollapsed] = useState(false);
   const [loadState, setLoadState] = useState({
     status: 'loading',
     validLines: [],
@@ -59,6 +62,11 @@ export default function App() {
   function flipBoard() {
     setBoardOrientation((current) => (current === 'white' ? 'black' : 'white'));
   }
+
+  const heroDescription =
+    loadState.status === 'ready'
+      ? `Every playable line in ${dataFileName} is validated and replayed on the board in sequence. Parsed ${loadState.totalLines} raw lines, and invalid or empty entries are skipped automatically.`
+      : `Every playable line in ${dataFileName} is validated and replayed on the board in sequence. Invalid or empty entries are skipped automatically.`;
 
   useEffect(() => {
     if (loadState.status !== 'ready') {
@@ -127,15 +135,7 @@ export default function App() {
         <div>
           <p className="eyebrow">ChessVision</p>
           <h1>QGD Line Theater</h1>
-          <p className="hero-copy">
-            Every line in <code>qgd-turn8-compressed.txt</code> is parsed, validated, and replayed on the
-            board in sequence. Invalid or empty lines are skipped safely.
-          </p>
-        </div>
-        <div className="hero-badge">
-          <span>Parsed</span>
-          <strong>{loadState.totalLines}</strong>
-          <small>raw lines from file</small>
+          <p className="hero-copy">{heroDescription}</p>
         </div>
       </div>
 
@@ -171,17 +171,10 @@ export default function App() {
               showAnimations={playback.boardAnimationEnabled}
             />
             <div className="side-column">
-              <InfoPanel
-                activeLine={playback.activeLine}
-                lineIndex={playback.lineIndex}
-                moveIndex={playback.moveIndex}
-                onJumpToLine={playback.goToLine}
-                rawTotalLines={loadState.totalLines}
-                totalLines={playback.totalLines}
-              />
               <Controls
                 animationsDisabled={playback.animationsDisabled}
                 flipBoard={flipBoard}
+                isCollapsed={isPlaybackCollapsed}
                 isPlaying={playback.isPlaying}
                 nextMove={playback.nextMove}
                 nextLine={playback.nextLine}
@@ -194,6 +187,16 @@ export default function App() {
                 setPieceAnimationDuration={playback.setPieceAnimationDuration}
                 setIsPlaying={playback.setIsPlaying}
                 setPlaybackDelay={playback.setPlaybackDelay}
+                onToggleCollapse={() => setIsPlaybackCollapsed((current) => !current)}
+              />
+              <InfoPanel
+                activeLine={playback.activeLine}
+                isCollapsed={isOverviewCollapsed}
+                lineIndex={playback.lineIndex}
+                moveIndex={playback.moveIndex}
+                onJumpToLine={playback.goToLine}
+                onToggleCollapse={() => setIsOverviewCollapsed((current) => !current)}
+                totalLines={playback.totalLines}
               />
             </div>
           </section>
