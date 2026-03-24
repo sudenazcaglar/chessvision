@@ -4,7 +4,7 @@ const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
 const LINE_END_DELAY = 3000;
 const LINE_START_DELAY = 3000;
 
-export function useLinePlayback(lines) {
+export function useLinePlayback(lines, datasetKey) {
   const [lineIndex, setLineIndex] = useState(0);
   const [moveIndex, setMoveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -29,6 +29,15 @@ export function useLinePlayback(lines) {
   const boardAnimationEnabled =
     !animationsDisabled && !isLineTransitioning && moveIndex > 0 && !shouldForceInstant;
   const effectiveAnimationDuration = animationsDisabled ? 0 : pieceAnimationDuration;
+
+  useEffect(() => {
+    setLineIndex(0);
+    setMoveIndex(0);
+    setIsPlaying(false);
+    setPhase("line_start_pause");
+    setForcedInstantFen(null);
+    window.clearTimeout(advanceTimeoutRef.current);
+  }, [datasetKey]);
 
   useEffect(() => {
     window.clearTimeout(advanceTimeoutRef.current);

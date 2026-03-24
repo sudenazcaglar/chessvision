@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "qgd-turn10-compressed.txt",
+      "label": "QGD Turn 10 Compressed"
+    },
+    {
+      "path": "qgd-turn10-lines.txt",
+      "label": "QGD Turn 10 Lines"
+    },
+    {
+      "path": "qgd-turn8-compressed.txt",
+      "label": "QGD Turn 8 Compressed"
+    },
+    {
+      "path": "adv-caro-turn11-comp.txt",
+      "label": "Advanced Caro Turn 11 Compressed"
+    },
+    {
+      "path": "adv-caro-turn15-comp.txt",
+      "label": "Advanced Caro Turn 15 Compressed"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess } from "chess.js";
 
 const FEN_TAG_PATTERN = /^\s*\[FEN\s+"([^"]+)"\]\s*(.*)$/i;
 const MOVE_NUMBER_PATTERN = /^\d+\.(\.\.)?$/;
@@ -7,15 +7,15 @@ const RESULT_PATTERN = /^(1-0|0-1|1\/2-1\/2|\*)$/;
 function sanitizeToken(token) {
   return token
     .trim()
-    .replace(/[!?+#]+$/g, '')
-    .replace(/^\.+|\.+$/g, '');
+    .replace(/[!?+#]+$/g, "")
+    .replace(/^\.+|\.+$/g, "");
 }
 
 function tokenizeMoveSection(moveSection) {
   return moveSection
-    .replace(/\{[^}]*\}/g, ' ')
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/\$\d+/g, ' ')
+    .replace(/\{[^}]*\}/g, " ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\$\d+/g, " ")
     .split(/\s+/)
     .map(sanitizeToken)
     .filter(Boolean)
@@ -31,7 +31,7 @@ function parseSingleLine(rawLine, index) {
       id: index,
       raw: rawLine,
       isValid: false,
-      error: 'Blank line',
+      error: "Blank line",
     };
   }
 
@@ -41,7 +41,7 @@ function parseSingleLine(rawLine, index) {
 
   if (fenMatch) {
     fen = fenMatch[1];
-    moveSection = fenMatch[2] || '';
+    moveSection = fenMatch[2] || "";
   }
 
   const tokens = tokenizeMoveSection(moveSection);
@@ -51,7 +51,7 @@ function parseSingleLine(rawLine, index) {
       id: index,
       raw: rawLine,
       isValid: false,
-      error: 'No moves found',
+      error: "No moves found",
     };
   }
 
@@ -84,7 +84,7 @@ function parseSingleLine(rawLine, index) {
       raw: rawLine,
       initialFen: fen || new Chess().fen(),
       moves,
-      moveText: moves.map((move) => move.san).join(' '),
+      moveText: moves.map((move) => move.san).join(" "),
       finalFen: chess.fen(),
       positions,
       isValid: moves.length > 0,
@@ -95,13 +95,29 @@ function parseSingleLine(rawLine, index) {
       id: index,
       raw: rawLine,
       isValid: false,
-      error: error instanceof Error ? error.message : 'Unknown parse error',
+      error: error instanceof Error ? error.message : "Unknown parse error",
     };
   }
 }
 
-export async function loadLineCollection() {
-  const response = await fetch('/qgd-turn8-compressed.txt');
+export async function loadOpeningsManifest() {
+  const response = await fetch("/openings-manifest.json");
+
+  if (!response.ok) {
+    throw new Error(`Manifest could not be loaded (${response.status})`);
+  }
+
+  const manifest = await response.json();
+
+  if (!Array.isArray(manifest.files)) {
+    throw new Error("Manifest format is invalid");
+  }
+
+  return manifest.files;
+}
+
+export async function loadLineCollection(filePath) {
+  const response = await fetch(`/${filePath}`);
 
   if (!response.ok) {
     throw new Error(`File could not be loaded (${response.status})`);
